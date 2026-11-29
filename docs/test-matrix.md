@@ -170,3 +170,49 @@ unlink and resource reclamation.
 Kiểm thử workload tuần tự, chưa chứng minh
 không rò rỉ trong mọi trường hợp crash
 hoặc ghi đồng thời.
+
+## W06 - N19: Test integration and fsck benchmark
+
+Owner: Dam Quang Huy - 20233439
+Date: 29/11/2026
+
+### 1. Log recovery integration
+
+- CPUS=1: 6/6 PASS.
+- CPUS=4: 6/6 PASS.
+- Host filesystem tests: 19/19 PASS.
+- Integrated make test: 31/31 PASS.
+- Total distinct test cases: 25.
+- Failed tests: 0.
+- Exit code: 0.
+
+The log recovery suite is now integrated into make test for both CPUS=1 and CPUS=4.
+
+### 2. FSCK benchmark
+
+- Image sizes: 2000, 8000 and 32000 blocks.
+- Five measured runs per image size.
+- Total benchmark runs: 15/15 PASS.
+- All filesystem images passed fsck -n.
+- Metrics: mean, minimum, maximum and standard deviation.
+- Raw measurements and summary statistics are available in CSV files.
+
+### 3. Evidence
+
+- docs/bao-cao/W06/huy/N19B-log-cpus4.log
+- docs/bao-cao/W06/huy/N19B-make-test.log
+- docs/bao-cao/W06/huy/N19C-benchmark.log
+- docs/bao-cao/W06/huy/N19C-fsck-raw.csv
+- docs/bao-cao/W06/huy/N19C-fsck-summary.csv
+
+### 4. Limitations
+
+The benchmark uses clean filesystem images with identical file contents and warm cache. It measures the effect of filesystem size on fsck execution time, not the effect of file count or disk utilization.
+
+The 31 successful test executions represent 25 distinct test cases.
+
+### 5. Status
+
+- N19A - Test matrix synchronization: DONE.
+- N19B - Multi-CPU log recovery integration: PASS.
+- N19C - FSCK performance benchmark: PASS.
