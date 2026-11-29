@@ -1,0 +1,97 @@
+diff --git a/Makefile b/Makefile
+index 1e88794..9641de6 100644
+--- a/Makefile
++++ b/Makefile
+@@ -156,6 +156,7 @@ UPROGS=\
+ 	$U/_dorphan\
+ 	$U/_sync\
+ 	$U/_crashtest\
++	$U/_crcbench\
+ 	$U/_fsusagetest\
+ 	$U/_ireclaimtest\
+ 	$U/_fsleaktest\
+diff --git a/kernel/log.c b/kernel/log.c
+index a6f00f9..12489d0 100644
+--- a/kernel/log.c
++++ b/kernel/log.c
+@@ -9,6 +9,25 @@
+ #include "crc32.h"
+ #include "crash.h"
+ 
++// ---- BENCH (W06 N21B): chi dung tren nhanh feat/hung-w06-log-benchmark ----
++#ifndef BENCH_NOCRC
++#define BENCH_NOCRC 0 // 1 = ban doi chung: bo cac lenh crc32 (CRC = 0)
++#endif
++#define BENCH_EVERY 128 // in thong ke sau moi 128 commit
++
++static inline uint64
++bench_time(void)
++{
++  uint64 x;
++  asm volatile("csrr %0, time" : "=r"(x));
++  return x;
++}
++
++static uint64 bench_commit_ticks; // tong tick trong commit()
++static uint64 bench_crc_ticks;    // tong tick trong cac lan tinh CRC
++static uint64 bench_blocks;       // tong so log block da commit
++static int bench_commits;         // so commit trong khoang hien tai
++
+ // Simple logging that allows concurrent FS system calls.
+ //
+ // A log transaction contains the updates of multiple FS system
+@@ -235,17 +254,26 @@ static void
+ write_log(void)
+ {
+   int tail;
+-  uint32 crc;
++  uint32 crc = 0;
++  uint64 t;
+ 
+   // CRC: n, danh sach block dich, roi noi dung tung log block.
++  t = bench_time();
++#if !BENCH_NOCRC
+   crc = crc32(0, &log.lh.n, sizeof(log.lh.n));
+   crc = crc32(crc, log.lh.block, sizeof(int) * log.lh.n);
++#endif
++  bench_crc_ticks += bench_time() - t;
+ 
+   for (tail = 0; tail < log.lh.n; tail++) {
+     struct buf *to = bread(log.dev, log.start + tail + 1); // log block
+     struct buf *from = bread(log.dev, log.lh.block[tail]); // cache block
+     memmove(to->data, from->data, BSIZE);
++    t = bench_time();
++#if !BENCH_NOCRC
+     crc = crc32(crc, to->data, BSIZE); // tinh tren ban da chep vao log block
++#endif
++    bench_crc_ticks += bench_time() - t;
+     bwrite(to);                        // write the log
+     brelse(from);
+     brelse(to);
+@@ -257,6 +285,8 @@ static void
+ commit()
+ {
+   if (log.lh.n > 0) {
++    uint64 t0 = bench_time();
++    int nblk = log.lh.n;
+     write_log(); // Write modified blocks from cache to log
+     // Diem crash 1: log block da xuong dia, header chua ghi (chua commit).
+     crash_check(CRASH_COMMIT_BEFORE_HDR);
+@@ -269,6 +299,17 @@ commit()
+     log.lh.n = 0;
+     log.lh.crc = 0;
+     write_head(); // Erase the transaction from the log
++    bench_commit_ticks += bench_time() - t0;
++    bench_blocks += nblk;
++    if (++bench_commits == BENCH_EVERY) {
++      printk("BENCH commits=%d blocks=%d commit_ticks=%d crc_ticks=%d\n",
++             bench_commits, (int)bench_blocks, (int)bench_commit_ticks,
++             (int)bench_crc_ticks);
++      bench_commits = 0;
++      bench_blocks = 0;
++      bench_commit_ticks = 0;
++      bench_crc_ticks = 0;
++    }
+   }
+ }
+ 
