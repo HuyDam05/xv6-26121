@@ -28,6 +28,7 @@ int uptime(void);
 int sync(void);
 int crash_ctl(int, int);
 int fsusage(struct fsusage *);
+uint64 getfreepages(void);
 
 // ulib.c
 int stat(const char *, struct stat *);

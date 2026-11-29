@@ -143,3 +143,10 @@ sys_crash_ctl(void)
   crash_set(point, count);
   return 0;
 }
+
+// Return the number of free physical memory pages.
+uint64
+sys_getfreepages(void)
+{
+  return kfreepages();
+}

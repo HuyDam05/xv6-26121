@@ -106,6 +106,7 @@ extern uint64 sys_sync(void);
 extern uint64 sys_psinfo(void);
 extern uint64 sys_crash_ctl(void);
 extern uint64 sys_fsusage(void);
+extern uint64 sys_getfreepages(void);
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
 static uint64 (*syscalls[])(void) = {
@@ -135,6 +136,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_psinfo]  = sys_psinfo,
   [SYS_crash_ctl] = sys_crash_ctl,
   [SYS_fsusage] = sys_fsusage,
+  [SYS_getfreepages] = sys_getfreepages,
   // clang-format on
 };
 

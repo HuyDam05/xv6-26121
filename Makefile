@@ -158,7 +158,8 @@ UPROGS=\
 	$U/_crashtest\
 	$U/_fsusagetest\
 	$U/_ireclaimtest\
-	$U/_fsleaktest
+	$U/_fsleaktest\
+	$U/_freepagetest
 
 
 fs.img: mkfs/mkfs README $(UPROGS)
