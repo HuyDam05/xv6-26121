@@ -1,0 +1,6 @@
+CPUS=1, do bang tick cua thanh ghi time (10 tick = 1 us, gia dinh QEMU virt 10 MHz)
+crc   : 5 lan do | tick/commit: mean=48289.1 sd=1025.2 min=46834.3 max=49572.8 | mean = 4828.91 us/commit
+nocrc : 5 lan do | tick/commit: mean=45797.0 sd=927.1 min=45105.6 max=47408.8 | mean = 4579.70 us/commit
+Overhead CRC (mean tick/commit): (48289.1 - 45797.0) / 45797.0 = 5.44%
+Tick CRC chiem 4.75% tong tick commit (ban co CRC)
+Tick tinh CRC trung binh moi log block (ban co CRC): 574.1 tick (57.41 us)
