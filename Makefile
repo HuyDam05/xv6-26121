@@ -227,3 +227,4 @@ fmt:
 test: fsck/fsck fsck/corrupt fs.img kernel/kernel
 	bash scripts/run_tests.sh
 	CPUS=1 bash scripts/log_recovery_test.sh
+	CPUS=4 bash scripts/log_recovery_test.sh

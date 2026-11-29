@@ -1,0 +1,14 @@
+riscv64-unknown-elf-ld: warning: kernel/kernel has a LOAD segment with RWX permissions
+riscv64-unknown-elf-ld: warning: user/_forktest has a LOAD segment with RWX permissions
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1178 blocks have been allocated
+balloc: write bitmap block at sector 46
+Anh crash diem 2: n=3, magic hop le
+PASS L00: doi chung: anh crash nguyen ven, phai replay
+PASS L01: log-flip: sai 1 byte log block
+PASS L02: log-magic: sai magic
+PASS L03: log-n: n ngoai khoang
+PASS L04: crash_ctl tham so sai: bao loi, khong crash
+PASS L05: log-n am: n = -1
+
+Summary: 6 passed, 0 failed

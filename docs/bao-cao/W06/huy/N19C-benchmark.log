@@ -1,0 +1,23 @@
+PASS blocks=2000 run=1 time=2.620 ms
+PASS blocks=2000 run=2 time=3.048 ms
+PASS blocks=2000 run=3 time=3.151 ms
+PASS blocks=2000 run=4 time=3.004 ms
+PASS blocks=2000 run=5 time=2.417 ms
+PASS blocks=8000 run=1 time=3.252 ms
+PASS blocks=8000 run=2 time=4.122 ms
+PASS blocks=8000 run=3 time=4.027 ms
+PASS blocks=8000 run=4 time=4.575 ms
+PASS blocks=8000 run=5 time=4.174 ms
+PASS blocks=32000 run=1 time=9.796 ms
+PASS blocks=32000 run=2 time=9.925 ms
+PASS blocks=32000 run=3 time=9.365 ms
+PASS blocks=32000 run=4 time=9.852 ms
+PASS blocks=32000 run=5 time=9.778 ms
+
+FSCK BENCHMARK SUMMARY
+Blocks     Mean(ms)    Min(ms)    Max(ms)    StdDev
+2000           2.848      2.417      3.151      0.314
+8000           4.030      3.252      4.575      0.482
+32000          9.743      9.365      9.925      0.219
+
+N19C RESULT: ALL TESTS PASSED
