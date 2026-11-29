@@ -1,0 +1,23 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ freepagetest
+N18B: Free page RAM test
+BASELINE: 32533 free pages
+PASS: valid free page count
+Allocation: before=32523 after=32515
+PASS: allocation reduces free pages
+PASS: pages reclaimed after exit
+Round 1: before=32533 after=32533 PASS
+Round 2: before=32533 after=32533 PASS
+Round 3: before=32533 after=32533 PASS
+Round 4: before=32533 after=32533 PASS
+Round 5: before=32533 after=32533 PASS
+Round 6: before=32533 after=32533 PASS
+Round 7: before=32533 after=32533 PASS
+Round 8: before=32533 after=32533 PASS
+Round 9: before=32533 after=32533 PASS
+Round 10: before=32533 after=32533 PASS
+N18B RESULT: ALL TESTS PASSED
+$

@@ -1,0 +1,27 @@
+Script started on 2026-11-29 15:09:22+07:00 [COMMAND="make qemu CPUS=1" TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="184" LINES="45"]
+qemu-system-riscv64 -machine virt -bios none -kernel kernel/kernel -m 128M -smp 1 -nographic -global virtio-mmio.force-legacy=false -drive file=fs.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0,bus=virtio-mmio-bus.0
+
+xv6 kernel is booting
+
+init: starting sh
+$ freepagetest
+N18B: Free page RAM test
+BASELINE: 32533 free pages
+PASS: valid free page count
+Allocation: before=32523 after=32515
+PASS: allocation reduces free pages
+PASS: pages reclaimed after exit
+Round 1: before=32533 after=32533 PASS
+Round 2: before=32533 after=32533 PASS
+Round 3: before=32533 after=32533 PASS
+Round 4: before=32533 after=32533 PASS
+Round 5: before=32533 after=32533 PASS
+Round 6: before=32533 after=32533 PASS
+Round 7: before=32533 after=32533 PASS
+Round 8: before=32533 after=32533 PASS
+Round 9: before=32533 after=32533 PASS
+Round 10: before=32533 after=32533 PASS
+N18B RESULT: ALL TESTS PASSED
+$ QEMU: Terminated
+
+Script done on 2026-11-29 15:10:00+07:00 [COMMAND_EXIT_CODE="0"]

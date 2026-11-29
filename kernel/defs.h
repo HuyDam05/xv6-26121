@@ -62,6 +62,7 @@ int fsusage_read(int, struct fsusage *);
 void*           kalloc(void);
 void            kfree(void *);
 void            kinit(void);
+uint64          kfreepages(void);
 
 // log.c
 void            initlog(int, struct superblock*);
