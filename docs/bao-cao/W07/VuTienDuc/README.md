@@ -23,7 +23,7 @@ Details: N24A-README.md
 - Post-grind fsck: clean.
 - Summary: 4/4 PASS.
 - PR #60 merged.
-- Final revision regression pending.
+- Final integrated regression: 4/4 PASS on 27a3684. See final-regression.md.
 
 Details: N24B-README.md
 

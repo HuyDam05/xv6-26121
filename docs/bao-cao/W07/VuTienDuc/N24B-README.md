@@ -36,7 +36,7 @@ Both post-grind filesystem checks were clean.
 
 Grind is an infinite stress workload, not a finite test suite.
 Results apply to the tested revision only.
-Repeat final integrated regression after remaining W07 merges.
+Final integrated regression completed: 4/4 PASS on 27a3684. See final-regression.md.
 
 ## Evidence
 
