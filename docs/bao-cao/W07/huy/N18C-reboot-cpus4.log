@@ -1,0 +1,28 @@
+
+xv6 kernel is booting
+
+hart 1 starting
+hart 3 starting
+hart 2 starting
+ireclaim: orphaned inode 31
+ireclaim: orphaned inode 32
+ireclaim: orphaned inode 33
+ireclaim: orphaned inode 34
+ireclaim: orphaned inode 35
+ireclaim: orphaned inode 36
+ireclaim: orphaned inode 37
+ireclaim: orphaned inode 38
+init: starting sh
+$ ireclaimtest verify 782 169
+AFTER: free_blocks=782 free_inodes=169
+VERIFIED_UNREACHABLE file=ireclaim0.tmp
+VERIFIED_UNREACHABLE file=ireclaim1.tmp
+VERIFIED_UNREACHABLE file=ireclaim2.tmp
+VERIFIED_UNREACHABLE file=ireclaim3.tmp
+VERIFIED_UNREACHABLE file=ireclaim4.tmp
+VERIFIED_UNREACHABLE file=ireclaim5.tmp
+VERIFIED_UNREACHABLE file=ireclaim6.tmp
+VERIFIED_UNREACHABLE file=ireclaim7.tmp
+PASS ireclaim: inode and blocks restored
+PASS stress: all 8 orphan files reclaimed
+$ 

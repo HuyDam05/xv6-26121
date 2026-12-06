@@ -25,7 +25,7 @@ if mode not in ("freepages", "ireclaim"):
 if cpus not in ("1", "4"):
     sys.exit("FAIL: invalid CPU count")
 
-evidence = ROOT / "docs/bao-cao/W06/huy"
+evidence = ROOT / os.environ.get("EVIDENCE_DIR", "docs/bao-cao/W06/huy")
 evidence.mkdir(parents=True, exist_ok=True)
 
 

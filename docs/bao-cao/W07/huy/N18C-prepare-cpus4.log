@@ -1,0 +1,20 @@
+
+xv6 kernel is booting
+
+hart 3 starting
+hart 2 starting
+hart 1 starting
+init: starting sh
+$ ireclaimtest prepare
+BASELINE: free_blocks=782 free_inodes=169
+ORPHAN_READY file=ireclaim0.tmp fd=3
+ORPHAN_READY file=ireclaim1.tmp fd=4
+ORPHAN_READY file=ireclaim2.tmp fd=5
+ORPHAN_READY file=ireclaim3.tmp fd=6
+ORPHAN_READY file=ireclaim4.tmp fd=7
+ORPHAN_READY file=ireclaim5.tmp fd=8
+ORPHAN_READY file=ireclaim6.tmp fd=9
+ORPHAN_READY file=ireclaim7.tmp fd=10
+DURING: free_blocks=766 free_inodes=161
+ALLOCATED blocks=16 inodes=8
+IRECLAIM_READY baseline_blocks=782 baseline_inodes=169
