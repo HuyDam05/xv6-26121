@@ -25,3 +25,4 @@
 #define SYS_psinfo       24
 #define SYS_fsusage      25
 #define SYS_getfreepages 26
+#define SYS_recstat      27

@@ -10,6 +10,7 @@ struct sleeplock;
 struct stat;
 struct superblock;
 struct fsusage;
+struct recstat;
 
 // bio.c
 void            binit(void);
@@ -65,6 +66,8 @@ void            kinit(void);
 uint64          kfreepages(void);
 
 // log.c
+void            recstat_read(struct recstat*);
+void            recstat_add_reclaim(uint64);
 void            initlog(int, struct superblock*);
 void            log_write(struct buf*);
 void            begin_op(void);

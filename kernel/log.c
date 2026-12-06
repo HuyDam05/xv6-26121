@@ -8,6 +8,7 @@
 #include "buf.h"
 #include "crc32.h"
 #include "crash.h"
+#include "recstat.h"
 
 // Simple logging that allows concurrent FS system calls.
 //
@@ -54,6 +55,28 @@ struct log {
 };
 struct log log;
 
+static struct {
+  struct spinlock lock;
+  struct recstat stats;
+} recovery_stats;
+
+void
+recstat_read(struct recstat *out)
+{
+  acquire(&recovery_stats.lock);
+  *out = recovery_stats.stats;
+  release(&recovery_stats.lock);
+}
+
+void
+recstat_add_reclaim(uint64 blocks)
+{
+  acquire(&recovery_stats.lock);
+  recovery_stats.stats.reclaimed_inodes++;
+  recovery_stats.stats.reclaimed_blocks += blocks;
+  release(&recovery_stats.lock);
+}
+
 static void recover_from_log(void);
 static void commit();
 
@@ -64,6 +87,7 @@ initlog(int dev, struct superblock *sb)
     panic("initlog: too big logheader");
 
   initlock(&log.lock, "log");
+  initlock(&recovery_stats.lock, "recstat");
   log.start = sb->logstart;
   log.dev = dev;
   recover_from_log();
@@ -155,20 +179,39 @@ log_crc_ok(void)
 static void
 recover_from_log(void)
 {
+  int bad_magic = 0;
+  int bad_crc = 0;
+  int installed = 0;
+
   read_head();
+
   if (log.lh.n > 0) {
     if (log.lh.magic != LOG_MAGIC) {
       printk("log: bad magic, dropping log\n");
+      bad_magic = 1;
       log.lh.n = 0;
     } else if (!log_crc_ok()) {
       printk("log: crc mismatch, dropping log\n");
+      bad_crc = 1;
       log.lh.n = 0;
     }
   }
-  install_trans(1); // if committed, copy from log to disk
+
+  installed = log.lh.n;
+  install_trans(1);
+
   log.lh.n = 0;
   log.lh.crc = 0;
-  write_head(); // clear the log
+  write_head();
+
+  acquire(&recovery_stats.lock);
+  recovery_stats.stats.bad_magic += bad_magic;
+  recovery_stats.stats.bad_crc += bad_crc;
+  if (installed > 0) {
+    recovery_stats.stats.replayed++;
+    recovery_stats.stats.installed_blocks += installed;
+  }
+  release(&recovery_stats.lock);
 }
 
 // called at the start of each FS system call.

@@ -8,6 +8,7 @@
 #include "vm.h"
 #include "defs.h"
 #include "crash.h"
+#include "recstat.h"
 void printf(char *, ...);
 uint64
 sys_exit(void)
@@ -149,4 +150,22 @@ uint64
 sys_getfreepages(void)
 {
   return kfreepages();
+}
+
+// Return a snapshot of recovery statistics for this boot.
+uint64
+sys_recstat(void)
+{
+  uint64 addr;
+  struct recstat stats;
+
+  argaddr(0, &addr);
+
+  recstat_read(&stats);
+
+  if (copyout(myproc()->pagetable, myproc()->sz, addr, (char *)&stats,
+              sizeof(stats)) < 0)
+    return -1;
+
+  return 0;
 }
