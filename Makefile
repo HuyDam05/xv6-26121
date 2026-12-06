@@ -225,7 +225,18 @@ fmt:
 	clang-format -i $(wildcard kernel/*.[ch] user/*.[ch] mkfs/*.c)
 
 .PHONY: test
+EVIDENCE_DIR ?= results/make-test
+
 test: fsck/fsck fsck/corrupt fs.img kernel/kernel
+	mkdir -p $(EVIDENCE_DIR)
+	gcc -Wall -Ikernel -o $(EVIDENCE_DIR)/crc32_host_test tests/crc32_host_test.c kernel/crc32.c
+	./$(EVIDENCE_DIR)/crc32_host_test
 	bash scripts/run_tests.sh
 	CPUS=1 bash scripts/log_recovery_test.sh
 	CPUS=4 bash scripts/log_recovery_test.sh
+	CPUS=1 EVIDENCE_DIR=$(EVIDENCE_DIR) bash scripts/fsusage_leak_test.sh
+	CPUS=4 EVIDENCE_DIR=$(EVIDENCE_DIR) bash scripts/fsusage_leak_test.sh
+	EVIDENCE_DIR=$(EVIDENCE_DIR) python3 scripts/w06_qemu_test.py freepages 1
+	EVIDENCE_DIR=$(EVIDENCE_DIR) python3 scripts/w06_qemu_test.py freepages 4
+	EVIDENCE_DIR=$(EVIDENCE_DIR) python3 scripts/w06_qemu_test.py ireclaim 1
+	EVIDENCE_DIR=$(EVIDENCE_DIR) python3 scripts/w06_qemu_test.py ireclaim 4

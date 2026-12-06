@@ -20,7 +20,7 @@ trap 'rm -rf -- "$WORK"' EXIT
 IMAGE="$WORK/n15-test.img"
 cp fs.img "$IMAGE"
 
-EVIDENCE="docs/bao-cao/W05/huy"
+EVIDENCE="${EVIDENCE_DIR:-docs/bao-cao/W05/huy}"
 mkdir -p "$EVIDENCE"
 LOG="$EVIDENCE/n15-cpus${CPUS}.log"
 

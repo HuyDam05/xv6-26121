@@ -1,60 +1,74 @@
 # Test matrix - Đề tài 26121 (Crash consistency và fsck)
 
-Cập nhật: 25/10/2026. Bản sơ bộ, mọi dòng đang ở trạng thái Planned. Cột "Cách chạy" sẽ cập nhật khi có script.
-Quy ước điểm crash: (1) Sau write_log, trước write_head.
-(2) Sau write_head (commit point).
-(3) Giữa install_trans.
-(4) Khi ghi block trong bwrite.
-(5) Sau install_trans, trước khi xóa log header.
+Cập nhật: 06/12/2026 (W07, N25). Bảng chính đã đồng bộ với tên ca trong
+`scripts/run_tests.sh`, `scripts/log_recovery_test.sh` và `scripts/w06_qemu_test.py`.
+Các mục W04–W06 bên dưới giữ nguyên làm lịch sử.
 
-Cập nhật: 15/11/2026.
+Quy ước:
+- **Ca độc lập** = một ID trong bảng. **Lượt chạy** = một lần thực thi (một ca có thể chạy ở CPUS=1 và CPUS=4).
+- Cột "Trong make test": Có = chạy tự động mỗi lần `make test` / CI.
+- Tùy chọn sửa của fsck là `-y` (bản sơ bộ ghi nhầm là `-r`).
+- Điểm crash: (1) Sau write_log, trước write_head. (2) Sau write_head (commit point).
+  (3) Giữa install_trans. (4) Khi ghi block trong bwrite. (5) Sau install_trans, trước khi xóa log header.
 
-W04: Đã triển khai 15 ca kiểm thử tự động trong make test.
-Crash-loop đã kiểm chứng CPUS=1/4, bao gồm N mở rộng
-từ 1 đến 6. Các trường hợp chưa chạy giữ trạng thái Planned.
+| ID | Nhóm | Kịch bản | Kết quả mong đợi | Cách chạy | Trong make test | Trạng thái | Minh chứng |
+|---|---|---|---|---|---|---|---|
+| P01 | Crash point | Crash tại điểm (1) | Không redo, fsck clean | crash_loop.sh | Không | PASS | W06/VuKhacHung/crash-cpus1/4.csv |
+| P02 | Crash point | Crash tại điểm (2) | Redo đủ, fsck clean | crash_loop.sh | Không | PASS | như P01 |
+| P03 | Crash point | Crash tại điểm (3) | Redo lại từ đầu, fsck clean | crash_loop.sh | Không | PASS | như P01 |
+| P04 | Crash point | Crash tại điểm (4) | Redo không làm hỏng dữ liệu, fsck clean | crash_loop.sh | Không | PASS | W06/VuKhacHung/point4-analysis.md |
+| P05 | Crash point | Crash tại điểm (5) | Bitmap/inode nhất quán | crash_loop.sh | Không | PASS | như P01 |
+| L00 | Log | Ảnh crash nguyên vẹn (đối chứng) | Phải replay | log_recovery_test.sh | Có (CPUS=1, 4) | PASS | W07/huy/N25-make-test.log |
+| L01 | Log/CRC | log-flip: sai 1 byte log block | CRC lệch, bỏ transaction | log_recovery_test.sh | Có (CPUS=1, 4) | PASS | như L00 |
+| L02 | Log/CRC | log-magic: header sai magic | Từ chối header, cảnh báo | log_recovery_test.sh | Có (CPUS=1, 4) | PASS | như L00 |
+| L03 | Log/CRC | log-n: n ngoài khoảng (255) | Từ chối, không panic | log_recovery_test.sh | Có (CPUS=1, 4) | PASS | như L00 |
+| L04 | Crash-injection | crash_ctl tham số sai | Báo lỗi, không crash | log_recovery_test.sh | Có (CPUS=1, 4) | PASS | như L00 |
+| L05 | Log/CRC | log-n-neg: n = -1 | Từ chối, không panic | log_recovery_test.sh | Có (CPUS=1, 4) | PASS | như L00 |
+| L06 | Log/CRC | Header ghi dở (cắt nửa) | CRC lệch, bỏ transaction | – | Không | Planned | – |
+| U01 | CRC32 | crc32("123456789"), nối tiếp 4+5 byte, chuỗi rỗng | 0xCBF43926, 0xCBF43926, 0 | tests/crc32_host_test.c | Có | PASS | như L00 |
+| C01 | Crash-injection | Công tắc tắt (CRASH_NONE) | Kernel chạy bình thường | usertests | Không (bước CI riêng) | PASS | CI |
+| C03 | Crash-injection | Crash sau đúng N lần ghi block | Dừng đúng N | crash_loop.sh | Không | PASS | W06/VuKhacHung |
+| F01 | fsck | Ảnh gốc | fsck -n clean | run_tests.sh | Có | PASS | như L00 |
+| F02a | fsck | Superblock sai magic | Báo lỗi | run_tests.sh | Có | PASS | như L00 |
+| F02b | fsck | Superblock sai size | Báo lỗi | run_tests.sh | Có | PASS | như L00 |
+| F03 | fsck | bitmap-clear | Phát hiện | run_tests.sh | Có | PASS | như L00 |
+| F04 | fsck | bitmap-set | Phát hiện | run_tests.sh | Có | PASS | như L00 |
+| F05 | fsck | nlink-bump | Phát hiện | run_tests.sh | Có | PASS | như L00 |
+| F06 | fsck | dup-block | Phát hiện | run_tests.sh | Có | PASS | như L00 |
+| F07 | fsck | dirent-drop (orphan) | Phát hiện | run_tests.sh | Có | PASS | như L00 |
+| F08 | fsck | Thư mục thiếu "." | Phát hiện | run_tests.sh (qua Y06) | Có | PASS | như L00 |
+| F09 | fsck | Dirent trỏ inode rỗng/ngoài phạm vi | Phát hiện, -y xóa dirent | – | Không | Planned | – |
+| F10 | fsck | addrs trỏ ngoài vùng data | Phát hiện | – | Không | Planned | – |
+| F11 | fsck | Thư mục tạo vòng lặp | Không treo | – | Không | Planned | – |
+| F12 | fsck | fsck -n không ghi ảnh | Checksum không đổi | run_tests.sh | Có | PASS | như L00 |
+| F13a | fsck | Thiếu tham số | Exit khác 0 | run_tests.sh | Có | PASS | như L00 |
+| F13b | fsck | Option sai | Exit khác 0 | run_tests.sh | Có | PASS | như L00 |
+| F13c | fsck | File ảnh không tồn tại | Exit khác 0 | run_tests.sh | Có | PASS | như L00 |
+| F14 | ireclaim | File unlink còn mở lúc crash | Kernel thu hồi, fsck clean | w06_qemu_test.py ireclaim (N18C) | Có (CPUS=1, 4) | PASS | như L00 |
+| Y01 | Repair | Sửa bitmap-clear (-y) | Sửa và verify clean | run_tests.sh | Có | PASS | như L00 |
+| Y02 | Repair | Sửa bitmap-set (-y) | Sửa và verify clean | run_tests.sh | Có | PASS | như L00 |
+| Y03 | Repair | Sửa nlink (-y) | Sửa và verify clean | run_tests.sh | Có | PASS | như L00 |
+| Y04 | Repair | Orphan vào /lost+found | Sửa và verify clean | run_tests.sh | Có | PASS | như L00 |
+| Y05 | Repair | dup-block | Từ chối sửa an toàn | run_tests.sh | Có | PASS | như L00 |
+| Y06 | Repair | dir-dot | Từ chối sửa an toàn | run_tests.sh | Có | PASS | như L00 |
+| Y07 | Repair | -y lần hai | Không sửa thêm (idempotent) | run_tests.sh | Có | PASS | như L00 |
+| Y08 | Repair | 2–3 orphan; 6 ca từ chối giữ SHA-256 | Như N20B | thủ công (Đức) | Không | PASS (W06) | W06/VuTienDuc |
+| M01 | mkfs | Ảnh mới có /lost+found | fsck clean | gián tiếp qua F01, Y04 | Có | PASS | như L00 |
+| T01 | Stress | crash_loop 10 lượt | Có seed/điểm trong CSV | crash_loop.sh | Không | PASS | W04/huy |
+| T02 | Stress | 200+ lượt crash | Tất cả fsck clean | crash_loop.sh | Không | Đang làm (N23): 170/200 sau W06 | W06/VuKhacHung |
+| T03 | Stress | Chạy lại cùng seed | Cùng kết quả | crash_loop.sh | Không | Chưa xác minh | – |
+| T04 | Stress | CPUS=1 và 4 | Đều PASS | crash_loop.sh | Không | PASS | W06/VuKhacHung |
+| T05 | Stress | stressfs ghi đồng thời rồi crash | fsck clean | – | Không | Planned | – |
+| R01 | Rò rỉ | Free block/inode trước = sau | Delta = 0 | fsusage_leak_test.sh (N15) | Có (CPUS=1, 4) | PASS | như L00 |
+| R02 | Hồi quy | usertests | ALL TESTS PASSED | test-xv6.py usertests | Không (bước CI riêng) | PASS | CI |
+| R03 | Hồi quy | grind | Không panic | grind | Không | Đang làm (N24) | – |
+| R04 | Rò rỉ RAM | Free page trước = sau | Delta = 0 | w06_qemu_test.py freepages (N18B) | Có (CPUS=1, 4) | PASS | như L00 |
+| B01 | Đo đạc | Overhead CRC32 (≥5 lần/biến thể) | Mean, độ lệch | crcbench (Hùng) | Không | PASS (5,44% / 5,42%) | W06/VuKhacHung |
+| B02 | Đo đạc | fsck -n theo kích thước ảnh | Mean/min/max/std | benchmark_fsck.py | Không | PASS (W06) | W06/huy/N19C-*.csv |
+| B03 | Đo đạc | fsck -n theo số file và trên ảnh hỏng | Mean/min/max/std | benchmark_fsck_w07.py | Không | PASS (W07) | W07/huy/N25-fsck-bench-*.csv |
 
-| ID | Nhóm | Kịch bản | Kết quả mong đợi | Cách chạy | Trạng thái |
-|---|---|---|---|---|---|
-| L01 | Log | Crash tại điểm (1) | Transaction không có hiệu lực, boot lại không redo, fsck clean | crash_loop | Planned |
-| L02 | Log | Crash tại điểm (2) | Recovery redo đủ, dữ liệu transaction có mặt, fsck clean | crash_loop | Planned |
-| L03 | Log | Crash tại điểm (3) | Recovery redo lại từ đầu, fsck clean | crash_loop | Planned |
-| L04 | Log | Crash tại điểm (4) | Redo lặp lại không làm hỏng dữ liệu, fsck clean | crash_loop | Planned |
-| L05 | Log | Crash tại điểm (5) | Recovery đưa bitmap/inode về trạng thái nhất quán | crash_loop | Planned |
-| L06 | Log/CRC | Commit bình thường, boot lại | Không có cảnh báo CRC | usertests | Planned |
-| L07 | Log/CRC | Sửa 1 byte trong log block, giữ n>0 | CRC lệch, bỏ transaction, in cảnh báo, không redo dữ liệu rác | corrupt+boot | Planned |
-| L08 | Log/CRC | Header sai magic | Recovery từ chối header, in cảnh báo | corrupt+boot | Planned |
-| L09 | Log/CRC | Header có n lớn hơn LOGBLOCKS | Recovery từ chối, không tràn mảng, không panic | corrupt+boot | Planned |
-| L10 | Log/CRC | Header ghi dở (cắt nửa) | CRC lệch, bỏ transaction | corrupt+boot | Planned |
-| L11 | Log/CRC | crc32("123456789") và chuỗi rỗng | 0xCBF43926 và 0x00000000 | unit (host) | Planned |
-| C01 | Crash-injection | Công tắc tắt (CRASH_NONE) | Kernel chạy bình thường, usertests pass | usertests | Planned |
-| C02 | Crash-injection | crash_ctl với điểm hoặc số lần không hợp lệ | Trả lỗi, không crash | usertests | Planned |
-| C03 | Crash-injection | Crash sau đúng N lần ghi block | Dừng đúng N, cùng N cho cùng kết quả | crash_loop | Planned |
-| F01 | fsck | Ảnh gốc | fsck -n báo clean, exit 0 | fsck | Planned |
-| F02 | fsck | Superblock sai magic hoặc size | Báo lỗi, exit khác 0 | corrupt+fsck | Planned |
-| F03 | fsck | Bitmap: bit 1 thành 0 (block đang dùng bị coi là free) | Phát hiện, -r sửa, chạy lại clean | corrupt+fsck | Planned |
-| F04 | fsck | Bitmap: bit 0 thành 1 (leak) | Phát hiện, -r sửa | corrupt+fsck | Planned |
-| F05 | fsck | nlink lệch so với số dirent | Phát hiện, -r ghi lại nlink | corrupt+fsck | Planned |
-| F06 | fsck | Hai inode cùng trỏ một block | Phát hiện, báo lỗi | corrupt+fsck | Planned |
-| F07 | fsck | Inode mồ côi (type khác 0, không dirent) | Phát hiện, -r đưa vào /lost+found | corrupt+fsck | Planned |
-| F08 | fsck | Thư mục thiếu . hoặc .. | Phát hiện | corrupt+fsck | Planned |
-| F09 | fsck | Dirent trỏ inode rỗng hoặc ngoài phạm vi | Phát hiện, -r xóa dirent | corrupt+fsck | Planned |
-| F10 | fsck | addrs hoặc block gián tiếp trỏ ngoài vùng data | Phát hiện | corrupt+fsck | Planned |
-| F11 | fsck | Thư mục tạo vòng lặp | Không treo, báo lỗi | corrupt+fsck | Planned |
-| F12 | fsck | Chạy fsck -n | Ảnh không bị ghi (checksum trước và sau như nhau) | fsck | Planned |
-| F13 | fsck | Thiếu tham số hoặc file không tồn tại | In usage, exit khác 0 | fsck | Planned |
-| F14 | fsck | File đã unlink nhưng còn mở lúc crash | Không bị "sửa" nhầm, sau boot fsck clean | crash_loop | Planned |
-| M01 | mkfs | Ảnh mới từ mkfs | /lost+found tồn tại, fsck clean | mkfs+fsck | Planned |
-| T01 | Stress | crash_loop 10 lần | Không treo, có seed và điểm crash trong CSV | crash_loop | Planned |
-| T02 | Stress | 200+ lần crash | Thống kê tỉ lệ fsck clean, so sánh trước và sau CRC | crash_loop | Planned |
-| T03 | Stress | Chạy lại với cùng seed | Cùng kết quả | crash_loop | Planned |
-| T04 | Stress | CPUS=1 và CPUS=4, mỗi loại 10 lần | Đều pass | crash_loop | Planned |
-| T05 | Stress | stressfs nhiều tiến trình ghi đồng thời rồi crash | fsck clean sau reboot | crash_loop | Planned |
-| R01 | Rò rỉ | Đếm free block và free inode trước và sau suite | Không đổi | suite | Planned |
-| R02 | Hồi quy | usertests của xv6 gốc | ALL TESTS PASSED | usertests | Planned |
-| R03 | Hồi quy | grind | Không panic | grind | Planned |
-| B01 | Đo đạc | Throughput ghi trước và sau CRC (>=5 lần lặp) | Báo cáo trung bình và độ lệch | bench | Planned |
-| B02 | Đo đạc | Thời gian fsck theo kích thước ảnh | Bảng và đồ thị | bench | Planned |
-
+**Tổng `make test` (W07):** 29 ca độc lập (U01 + 19 ca fsck/repair + L00–L05 + R01 + R04 + F14),
+38 lượt chạy (1 + 19 + 6×2 + 2 + 2 + 2).
 ## W04 – Kết quả kiểm thử N10 (Đàm Quang Huy)
 
 ### Automated filesystem tests
@@ -216,3 +230,53 @@ The 31 successful test executions represent 25 distinct test cases.
 - N19A - Test matrix synchronization: DONE.
 - N19B - Multi-CPU log recovery integration: PASS.
 - N19C - FSCK performance benchmark: PASS.
+
+## W07 - N25: Gom toàn bộ test vào make test và mở rộng benchmark fsck
+
+Owner: Đàm Quang Huy - 20233439
+Date: 06/12/2026
+
+### 1. make test
+
+- Thêm vào make test: U01 (crc32 host test), R01 (fsusage leak, CPUS=1/4),
+  R04 (free page, CPUS=1/4), F14 (ireclaim crash/reboot, CPUS=1/4).
+- Bỏ các bước chạy riêng tương ứng trong .github/workflows/test.yml (không chạy trùng).
+- Log của các test QEMU ghi vào EVIDENCE_DIR (mặc định results/make-test, đã gitignore).
+- Kết quả: 29 ca độc lập / 38 lượt chạy PASS (U01: 1; fsck/repair: 19; L00–L05: 12; R01: 2; R04: 2; F14: 2), 0 FAIL, exit code 0. Thời gian chạy 3m17s trên HP (Ryzen 5 5500U), Ubuntu.
+
+### 2. Benchmark fsck mở rộng (B03)
+
+- Ảnh hợp lệ với 1, 50, 150 file (4 KiB/file) và 6 ảnh hỏng (bitmap-clear, bitmap-set,
+  nlink-bump, dirent-drop, dup-block, dir-dot); 5 lần đo mỗi cấu hình.
+- Kết quả (mean ± stddev, ms, 5 lần/cấu hình):
+
+| Loại | Cấu hình | Mean | Min | Max | Stddev |
+|---|---|---:|---:|---:|---:|
+| Hợp lệ | 1 file | 2,430 | 1,941 | 2,903 | 0,390 |
+| Hợp lệ | 50 file | 2,579 | 2,163 | 2,985 | 0,294 |
+| Hợp lệ | 150 file | 3,046 | 2,627 | 3,510 | 0,346 |
+| Hỏng | bitmap-clear | 1,598 | 1,290 | 1,965 | 0,273 |
+| Hỏng | bitmap-set | 1,547 | 1,306 | 1,625 | 0,136 |
+| Hỏng | nlink-bump | 2,429 | 2,106 | 2,692 | 0,233 |
+| Hỏng | dirent-drop | 2,714 | 1,761 | 3,150 | 0,566 |
+| Hỏng | dup-block | 1,298 | 0,919 | 1,886 | 0,453 |
+| Hỏng | dir-dot | 2,728 | 1,743 | 2,988 | 0,551 |
+
+- Nhận xét: trên ảnh hợp lệ, thời gian tăng theo số file (2,43 → 3,05 ms, +25% khi từ 1 lên 150 file),
+  vì fsck phải duyệt thêm inode và dirent. Trên ảnh hỏng, mean nằm trong khoảng 1,30–2,73 ms; dup-block nhanh nhất.
+  Ảnh hỏng được tạo từ fs.img của dự án, khác nội dung với các ảnh hợp lệ tự tạo,
+  nên chỉ so sánh trong cùng nhóm, không so trực tiếp hợp lệ với hỏng.
+  Stddev 0,14–0,57 ms, tương đương 5–21% mean, do đo trên host ở mức mili-giây.
+
+### 3. Evidence
+
+- docs/bao-cao/W07/huy/N25-make-test.log
+- docs/bao-cao/W07/huy/N25-benchmark.log
+- docs/bao-cao/W07/huy/N25-fsck-bench-raw.csv
+- docs/bao-cao/W07/huy/N25-fsck-bench-summary.csv
+
+### 4. Limitations
+
+- make test có 29 ca độc lập, chưa đạt mục tiêu 30.
+- usertests và crash_loop 200 lượt vẫn chạy riêng vì thời gian dài.
+- Benchmark đo trên host, warm cache; mỗi ảnh hỏng chỉ có một lỗi; độ lệch lớn ở mức mili-giây.
