@@ -1,0 +1,25 @@
+===== N23B EVIDENCE AUDIT =====
+
+CPUS=1
+Point 1: 2/2 PASS | N=1:OLD, N=1:OLD
+Point 2: 2/2 PASS | N=1:NEW, N=1:NEW
+Point 3: 2/2 PASS | N=1:NEW, N=2:NEW
+Point 4: 2/2 PASS | N=5:OLD, N=6:NEW
+Point 5: 2/2 PASS | N=1:NEW, N=1:NEW
+
+CPUS=4
+Point 1: 2/2 PASS | N=1:OLD, N=1:OLD
+Point 2: 2/2 PASS | N=1:NEW, N=1:NEW
+Point 3: 2/2 PASS | N=1:NEW, N=2:NEW
+Point 4: 2/2 PASS | N=5:OLD, N=6:NEW
+Point 5: 2/2 PASS | N=1:NEW, N=1:NEW
+
+===== FINAL SUMMARY =====
+TOTAL: 20
+OLD: 6
+NEW: 14
+PASS: 20
+FAIL: 0
+PANIC: 0
+CRC ERRORS: 0
+VERIFIED: 20/20

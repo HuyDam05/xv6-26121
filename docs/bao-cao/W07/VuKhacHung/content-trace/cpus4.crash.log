@@ -1,0 +1,50 @@
+
+xv6 kernel is booting
+
+hart 1 starting
+hart 3 starting
+hart 2 starting
+TRACE bwrite block=2
+TRACE bwrite block=3
+TRACE bwrite block=4
+TRACE bwrite block=5
+TRACE bwrite block=2
+TRACE bwrite block=35
+TRACE bwrite block=47
+TRACE bwrite block=33
+TRACE bwrite block=2
+init: starting sh
+$ contentcheck run 4 10
+TRACE bwrite block=3
+TRACE bwrite block=4
+TRACE bwrite block=5
+TRACE bwrite block=2
+TRACE bwrite block=35
+TRACE bwrite block=47
+TRACE bwrite block=33
+TRACE bwrite block=2
+TRACE bwrite block=3
+TRACE bwrite block=4
+TRACE bwrite block=5
+TRACE bwrite block=6
+TRACE bwrite block=7
+TRACE bwrite block=2
+TRACE bwrite block=46
+TRACE bwrite block=1299
+TRACE bwrite block=1300
+TRACE bwrite block=1301
+TRACE bwrite block=35
+TRACE bwrite block=2
+BASELINE: OLD ready, bytes=3072
+UPDATE: point=4 count=10 bytes=3072
+TRACE bwrite block=3
+TRACE bwrite block=4
+TRACE bwrite block=5
+TRACE bwrite block=6
+TRACE bwrite block=2
+TRACE bwrite block=1299
+TRACE bwrite block=1300
+TRACE bwrite block=1301
+TRACE bwrite block=35
+TRACE bwrite block=2
+CRASH: point=4

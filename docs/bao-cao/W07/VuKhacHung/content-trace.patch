@@ -1,0 +1,12 @@
+diff --git a/kernel/bio.c b/kernel/bio.c
+index 5a94bda..193027c 100644
+--- a/kernel/bio.c
++++ b/kernel/bio.c
+@@ -109,6 +109,7 @@ bwrite(struct buf *b)
+ {
+   if (!holdingsleep(&b->lock))
+     panic("bwrite");
++  printk("TRACE bwrite block=%d\n", b->blockno);
+   crash_check(CRASH_DISK_WRITE);
+   virtio_disk_rw(b, 1);
+ }

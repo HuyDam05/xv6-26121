@@ -1,0 +1,8 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ contentcheck run 4 6
+BASELINE: OLD ready, bytes=3072
+UPDATE: point=4 count=6 bytes=3072
+CRASH: point=4

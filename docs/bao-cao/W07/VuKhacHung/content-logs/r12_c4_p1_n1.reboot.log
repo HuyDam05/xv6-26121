@@ -1,0 +1,11 @@
+
+xv6 kernel is booting
+
+hart 1 starting
+hart 2 starting
+hart 3 starting
+init: starting sh
+$ contentcheck verify
+CONTENT: OLD
+CONTENT_OK: 1
+$ qemu-system-riscv64: terminating on signal 15 from pid 38005 (timeout)
