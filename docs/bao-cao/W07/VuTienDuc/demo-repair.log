@@ -1,0 +1,81 @@
+=== W07 N24C: FSCK REPAIR DEMO ===
+COMMIT: 0e982cf6c6cadf3623c731260669d9f0e91f2e70
+CPUS: 1
+START: 2026-12-06T18:39:29+07:00
+
+=== 1. CREATE INDEPENDENT IMAGE ===
+fsck: clean
+
+=== 2. INJECT NLINK AND ORPHAN ERRORS ===
+corrupt: nlink-bump inode 1: 2 -> 3
+corrupt: dirent-drop root link to inode 3
+corrupt: dirent-drop root link to inode 4
+
+=== 3A. DETECT NLINK AND ORPHAN ERRORS ===
+ERROR: inode 1 nlink mismatch (disk=3, expected=2)
+ERROR: inode 3 nlink mismatch (disk=1, expected=0)
+ERROR: inode 4 nlink mismatch (disk=1, expected=0)
+ERROR: orphan inode 3: nlink=1, unreachable from root
+ERROR: orphan inode 4: nlink=1, unreachable from root
+fsck: 5 error(s) found
+FSCK EXIT: 1
+PASS: detected nlink and two orphan errors
+
+=== 3B. INJECT AND DETECT BITMAP ERRORS ===
+corrupt: bitmap-set block 1285 (was free)
+corrupt: bitmap-clear block 47 (was allocated)
+ERROR: block 47 is used but marked free in bitmap
+ERROR: block 1285 is marked used in bitmap but not referenced
+fsck: 2 error(s) found
+FSCK EXIT: 1
+PASS: detected both bitmap errors
+PASS: read-only checks did not modify image
+
+=== 4. SAFE OFFLINE REPAIR ===
+=== REPAIR TEMPORARY IMAGE ===
+fsck: recovered inode 3 as /lost+found/file3
+fsck: recovered inode 4 as /lost+found/file4
+fsck: repaired 2 bitmap bit(s)
+fsck: repaired 1 nlink(s)
+fsck: clean
+=== VERIFY TEMPORARY IMAGE ===
+fsck: clean
+PASS: verified image installed
+
+=== 5. VERIFY REPAIRED IMAGE ===
+fsck: clean
+
+=== 6. BOOT AND READ RECOVERED FILES ===
+
+xv6 kernel is booting
+
+init: starting sh
+$ ls /lost+found
+.              1 2 64
+..             1 1 1024
+file3          2 3 2441
+file4          2 4 36976
+$ wc /lost+found/file3
+48 336 2441 /lost+found/file3
+$ PASS: read /lost+found/file3, bytes=2441
+wc /lost+found/file4
+184 1371 36976 /lost+found/file4
+$ PASS: read /lost+found/file4, bytes=36976
+sync
+$ fsck: clean
+
+=== 7. NEGATIVE TEST: UNSAFE DUPLICATE BLOCK ===
+corrupt: dup-block inode 3 and inode 4 share block 49
+=== REPAIR TEMPORARY IMAGE ===
+ERROR: block 49 is referenced more than once
+fsck: 1 error(s) found
+ABORT: repair failed; original unchanged
+NEGATIVE EXIT: 1
+SHA BEFORE: 1eaa3aa0036176356402cf0513754ef6c9bbe16565e9df0b97c025e738b0f8a9
+SHA AFTER:  1eaa3aa0036176356402cf0513754ef6c9bbe16565e9df0b97c025e738b0f8a9
+PASS: unsafe repair refused; image unchanged
+
+=== 8. VERIFY ORIGINAL FS.IMG ===
+PASS: original fs.img unchanged
+END: 2026-12-06T18:39:30+07:00
+SUMMARY: DEMO REPAIR PASS
