@@ -61,7 +61,7 @@ Quy ước:
 | T05 | Stress | stressfs ghi đồng thời rồi crash | fsck clean | – | Không | Planned | – |
 | R01 | Rò rỉ | Free block/inode trước = sau | Delta = 0 | fsusage_leak_test.sh (N15) | Có (CPUS=1, 4) | PASS | như L00 |
 | R02 | Hồi quy | usertests | ALL TESTS PASSED | test-xv6.py usertests | Không (bước CI riêng) | PASS | CI |
-| R03 | Hồi quy | grind | Không panic | grind | Không | Đang làm (N24) | – |
+| R03 | Hồi quy | grind | Không panic | grind | Không | PASS (600 s, CPUS=1 và 4) | W07/VuTienDuc/grind-cpus1/4.log, regression-summary.log |
 | R04 | Rò rỉ RAM | Free page trước = sau | Delta = 0 | w06_qemu_test.py freepages (N18B) | Có (CPUS=1, 4) | PASS | như L00 |
 | B01 | Đo đạc | Overhead CRC32 (≥5 lần/biến thể) | Mean, độ lệch | crcbench (Hùng) | Không | PASS (5,44% / 5,42%) | W06/VuKhacHung |
 | B02 | Đo đạc | fsck -n theo kích thước ảnh | Mean/min/max/std | benchmark_fsck.py | Không | PASS (W06) | W06/huy/N19C-*.csv |
