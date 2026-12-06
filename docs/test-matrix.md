@@ -55,7 +55,7 @@ Quy ước:
 | Y08 | Repair | 2–3 orphan; 6 ca từ chối giữ SHA-256 | Như N20B | thủ công (Đức) | Không | PASS (W06) | W06/VuTienDuc |
 | M01 | mkfs | Ảnh mới có /lost+found | fsck clean | gián tiếp qua F01, Y04 | Có | PASS | như L00 |
 | T01 | Stress | crash_loop 10 lượt | Có seed/điểm trong CSV | crash_loop.sh | Không | PASS | W04/huy |
-| T02 | Stress | 200+ lượt crash | Tất cả fsck clean | crash_loop.sh | Không | Đang làm (N23): 170/200 sau W06 | W06/VuKhacHung |
+| T02 | Stress | 200+ lượt crash | Tất cả fsck clean | crash_loop.sh | Không | PASS (230/230 tích lũy W04–W07; W07: NMAX=12) | W07/VuKhacHung/crash-total-summary.txt |
 | T03 | Stress | Chạy lại cùng seed | Cùng kết quả | crash_loop.sh | Không | Chưa xác minh | – |
 | T04 | Stress | CPUS=1 và 4 | Đều PASS | crash_loop.sh | Không | PASS | W06/VuKhacHung |
 | T05 | Stress | stressfs ghi đồng thời rồi crash | fsck clean | – | Không | Planned | – |
