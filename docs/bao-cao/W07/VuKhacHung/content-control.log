@@ -1,0 +1,13 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ contentcheck run 0 0
+BASELINE: OLD ready, bytes=3072
+UPDATE: point=0 count=0 bytes=3072
+UPDATE: completed without crash
+$ contentcheck verify
+CONTENT: NEW
+CONTENT_OK: 1
+$ QEMU: Terminated
+

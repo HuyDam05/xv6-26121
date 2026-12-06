@@ -1,0 +1,37 @@
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1299 blocks have been allocated
+balloc: write bitmap block at sector 46
+fsck: clean
+===== N23B CONTENT ATOMICITY TEST =====
+Date: 2026-12-06T17:21:22+07:00
+Commit: dde66a06183ae4a6c7c5b71ded6be5c5f00a7798
+CPUS=1 and CPUS=4
+Workload: 3072-byte overwrite
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+bdf97b9b2afe80bbf7c7884ab5b8788643be4bd0ae66ebb989bdd713ffaa5c2b  user/contentcheck.c
+dd27fb689424c197d29cc7e4410a28297d7e5fe9fe6ba2448b5c16f193d501c1  scripts/content_check.sh
+[1/20] PASS CPU=1 point=1 N=1 expected=OLD actual=OLD content_ok=1 fsck=0
+[2/20] PASS CPU=1 point=1 N=1 expected=OLD actual=OLD content_ok=1 fsck=0
+[3/20] PASS CPU=1 point=2 N=1 expected=NEW actual=NEW content_ok=1 fsck=0
+[4/20] PASS CPU=1 point=2 N=1 expected=NEW actual=NEW content_ok=1 fsck=0
+[5/20] PASS CPU=1 point=3 N=1 expected=NEW actual=NEW content_ok=1 fsck=0
+[6/20] PASS CPU=1 point=3 N=2 expected=NEW actual=NEW content_ok=1 fsck=0
+[7/20] PASS CPU=1 point=4 N=5 expected=OLD actual=OLD content_ok=1 fsck=0
+[8/20] PASS CPU=1 point=4 N=6 expected=NEW actual=NEW content_ok=1 fsck=0
+[9/20] PASS CPU=1 point=5 N=1 expected=NEW actual=NEW content_ok=1 fsck=0
+[10/20] PASS CPU=1 point=5 N=1 expected=NEW actual=NEW content_ok=1 fsck=0
+[11/20] PASS CPU=4 point=1 N=1 expected=OLD actual=OLD content_ok=1 fsck=0
+[12/20] PASS CPU=4 point=1 N=1 expected=OLD actual=OLD content_ok=1 fsck=0
+[13/20] PASS CPU=4 point=2 N=1 expected=NEW actual=NEW content_ok=1 fsck=0
+[14/20] PASS CPU=4 point=2 N=1 expected=NEW actual=NEW content_ok=1 fsck=0
+[15/20] PASS CPU=4 point=3 N=1 expected=NEW actual=NEW content_ok=1 fsck=0
+[16/20] PASS CPU=4 point=3 N=2 expected=NEW actual=NEW content_ok=1 fsck=0
+[17/20] PASS CPU=4 point=4 N=5 expected=OLD actual=OLD content_ok=1 fsck=0
+[18/20] PASS CPU=4 point=4 N=6 expected=NEW actual=NEW content_ok=1 fsck=0
+[19/20] PASS CPU=4 point=5 N=1 expected=NEW actual=NEW content_ok=1 fsck=0
+[20/20] PASS CPU=4 point=5 N=1 expected=NEW actual=NEW content_ok=1 fsck=0
+===== N23B FINAL RESULT =====
+TOTAL: 20
+PASS:  20
+FAIL:  0
+CSV:   docs/bao-cao/W07/VuKhacHung/content-check.csv
