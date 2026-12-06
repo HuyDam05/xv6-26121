@@ -2,6 +2,7 @@
 
 struct stat;
 struct fsusage;
+struct recstat;
 
 // system calls
 int fork(void);
@@ -29,6 +30,7 @@ int sync(void);
 int crash_ctl(int, int);
 int fsusage(struct fsusage *);
 uint64 getfreepages(void);
+int recstat(struct recstat *);
 
 // ulib.c
 int stat(const char *, struct stat *);

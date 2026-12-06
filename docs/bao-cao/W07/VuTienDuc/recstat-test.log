@@ -1,0 +1,137 @@
+=== W07 N24A RECSTAT TEST ===
+BASE COMMIT: 76c378278becf1f6f942941ac76e32d4fcb5e81a
+2026-12-06T15:34:57+07:00
+
+CPUS=1 CASE=clean
+replayed=0
+installed_blocks=0
+bad_magic=0
+bad_crc=0
+reclaimed_inodes=0
+reclaimed_blocks=0
+fsck: clean
+PASS CPUS=1 clean
+Crash point 2: committed log n=3
+
+CPUS=1 CASE=replay
+replayed=1
+installed_blocks=3
+bad_magic=0
+bad_crc=0
+reclaimed_inodes=0
+reclaimed_blocks=0
+fsck: clean
+PASS CPUS=1 replay
+corrupt: log-magic 0x4c4f4743 -> 0x4c4f47bc (n=3)
+
+CPUS=1 CASE=log-magic
+replayed=0
+installed_blocks=0
+bad_magic=1
+bad_crc=0
+reclaimed_inodes=0
+reclaimed_blocks=0
+fsck: clean
+PASS CPUS=1 log-magic
+corrupt: log-flip byte 10 of log block 3 (n=3)
+
+CPUS=1 CASE=log-flip
+replayed=0
+installed_blocks=0
+bad_magic=0
+bad_crc=1
+reclaimed_inodes=0
+reclaimed_blocks=0
+fsck: clean
+PASS CPUS=1 log-flip
+Baseline blocks=715 inodes=168
+
+CPUS=1 CASE=ireclaim
+replayed=0
+installed_blocks=0
+bad_magic=0
+bad_crc=0
+reclaimed_inodes=8
+reclaimed_blocks=16
+ireclaimtest verify 715 168
+AFTER: free_blocks=715 free_inodes=168
+VERIFIED_UNREACHABLE file=ireclaim0.tmp
+VERIFIED_UNREACHABLE file=ireclaim1.tmp
+VERIFIED_UNREACHABLE file=ireclaim2.tmp
+VERIFIED_UNREACHABLE file=ireclaim3.tmp
+VERIFIED_UNREACHABLE file=ireclaim4.tmp
+VERIFIED_UNREACHABLE file=ireclaim5.tmp
+VERIFIED_UNREACHABLE file=ireclaim6.tmp
+VERIFIED_UNREACHABLE file=ireclaim7.tmp
+PASS ireclaim: inode and blocks restored
+PASS stress: all 8 orphan files reclaimed
+fsck: clean
+PASS CPUS=1 ireclaim
+
+CPUS=4 CASE=clean
+replayed=0
+installed_blocks=0
+bad_magic=0
+bad_crc=0
+reclaimed_inodes=0
+reclaimed_blocks=0
+fsck: clean
+PASS CPUS=4 clean
+Crash point 2: committed log n=3
+
+CPUS=4 CASE=replay
+replayed=1
+installed_blocks=3
+bad_magic=0
+bad_crc=0
+reclaimed_inodes=0
+reclaimed_blocks=0
+fsck: clean
+PASS CPUS=4 replay
+corrupt: log-magic 0x4c4f4743 -> 0x4c4f47bc (n=3)
+
+CPUS=4 CASE=log-magic
+replayed=0
+installed_blocks=0
+bad_magic=1
+bad_crc=0
+reclaimed_inodes=0
+reclaimed_blocks=0
+fsck: clean
+PASS CPUS=4 log-magic
+corrupt: log-flip byte 10 of log block 3 (n=3)
+
+CPUS=4 CASE=log-flip
+replayed=0
+installed_blocks=0
+bad_magic=0
+bad_crc=1
+reclaimed_inodes=0
+reclaimed_blocks=0
+fsck: clean
+PASS CPUS=4 log-flip
+Baseline blocks=715 inodes=168
+
+CPUS=4 CASE=ireclaim
+replayed=0
+installed_blocks=0
+bad_magic=0
+bad_crc=0
+reclaimed_inodes=8
+reclaimed_blocks=16
+ireclaimtest verify 715 168
+AFTER: free_blocks=715 free_inodes=168
+VERIFIED_UNREACHABLE file=ireclaim0.tmp
+VERIFIED_UNREACHABLE file=ireclaim1.tmp
+VERIFIED_UNREACHABLE file=ireclaim2.tmp
+VERIFIED_UNREACHABLE file=ireclaim3.tmp
+VERIFIED_UNREACHABLE file=ireclaim4.tmp
+VERIFIED_UNREACHABLE file=ireclaim5.tmp
+VERIFIED_UNREACHABLE file=ireclaim6.tmp
+VERIFIED_UNREACHABLE file=ireclaim7.tmp
+PASS ireclaim: inode and blocks restored
+PASS stress: all 8 orphan files reclaimed
+fsck: clean
+PASS CPUS=4 ireclaim
+
+Summary: 10/10 PASS

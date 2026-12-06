@@ -47,3 +47,4 @@ entry("psinfo");
 entry("crash_ctl");
 entry("fsusage");
 entry("getfreepages");
+entry("recstat");

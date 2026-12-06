@@ -443,6 +443,35 @@ iunlockput(struct inode *ip)
   iput(ip);
 }
 
+// Count allocated blocks before reclaim.
+// Caller must hold the inode sleep lock.
+static uint64
+reclaim_block_count(struct inode *ip)
+{
+  uint64 blocks = 0;
+
+  for (int i = 0; i < NDIRECT; i++) {
+    if (ip->addrs[i] != 0)
+      blocks++;
+  }
+
+  if (ip->addrs[NDIRECT] != 0) {
+    struct buf *bp = bread(ip->dev, ip->addrs[NDIRECT]);
+    uint *a = (uint *)bp->data;
+
+    blocks++;
+
+    for (int i = 0; i < NINDIRECT; i++) {
+      if (a[i] != 0)
+        blocks++;
+    }
+
+    brelse(bp);
+  }
+
+  return blocks;
+}
+
 void
 ireclaim(int dev)
 {
@@ -450,17 +479,25 @@ ireclaim(int dev)
     struct inode *ip = 0;
     struct buf *bp = bread(dev, IBLOCK(inum, sb));
     struct dinode *dip = (struct dinode *)bp->data + inum % IPB;
-    if (dip->type != 0 && dip->nlink == 0) { // is an orphaned inode
+
+    if (dip->type != 0 && dip->nlink == 0) {
       printk("ireclaim: orphaned inode %d\n", inum);
       ip = iget(dev, inum);
     }
+
     brelse(bp);
+
     if (ip) {
       begin_op();
       ilock(ip);
+
+      uint64 blocks = reclaim_block_count(ip);
+
       iunlock(ip);
       iput(ip);
       end_op();
+
+      recstat_add_reclaim(blocks);
     }
   }
 }
