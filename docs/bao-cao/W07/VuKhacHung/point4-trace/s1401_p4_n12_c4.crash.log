@@ -1,0 +1,30 @@
+
+xv6 kernel is booting
+
+hart 3 starting
+hart 2 starting
+hart 1 starting
+TRACE bwrite block=2
+TRACE bwrite block=3
+TRACE bwrite block=4
+TRACE bwrite block=5
+TRACE bwrite block=2
+TRACE bwrite block=34
+TRACE bwrite block=47
+TRACE bwrite block=33
+TRACE bwrite block=2
+init: starting sh
+$ crashtest 4 12
+TRACE bwrite block=3
+TRACE bwrite block=4
+TRACE bwrite block=5
+TRACE bwrite block=2
+TRACE bwrite block=35
+TRACE bwrite block=47
+TRACE bwrite block=33
+TRACE bwrite block=2
+TRACE bwrite block=3
+TRACE bwrite block=4
+TRACE bwrite block=5
+TRACE bwrite block=2
+CRASH: point=4

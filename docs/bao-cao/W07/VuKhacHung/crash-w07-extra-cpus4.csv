@@ -1,0 +1,21 @@
+run,seed,cpus,point,n,crashed,reboot_ok,recovering_lines,crc_msgs,panic,fsck_exit,fsck_last_line,status
+0,1301,4,1,12,1,1,0,0,0,0,"fsck: clean",PASS
+1,1302,4,2,7,1,1,3,0,0,0,"fsck: clean",PASS
+2,1303,4,3,2,1,1,3,0,0,0,"fsck: clean",PASS
+3,1304,4,4,9,1,1,0,0,0,0,"fsck: clean",PASS
+4,1305,4,5,4,1,1,3,0,0,0,"fsck: clean",PASS
+5,1306,4,1,11,1,1,0,0,0,0,"fsck: clean",PASS
+6,1307,4,2,6,1,1,3,0,0,0,"fsck: clean",PASS
+7,1308,4,3,1,1,1,3,0,0,0,"fsck: clean",PASS
+8,1309,4,4,8,1,1,3,0,0,0,"fsck: clean",PASS
+9,1310,4,5,3,1,1,3,0,0,0,"fsck: clean",PASS
+10,1311,4,1,10,1,1,0,0,0,0,"fsck: clean",PASS
+11,1312,4,2,5,1,1,3,0,0,0,"fsck: clean",PASS
+12,1313,4,3,12,1,1,3,0,0,0,"fsck: clean",PASS
+13,1314,4,4,7,1,1,3,0,0,0,"fsck: clean",PASS
+14,1315,4,5,2,1,1,3,0,0,0,"fsck: clean",PASS
+15,1316,4,1,9,1,1,0,0,0,0,"fsck: clean",PASS
+16,1317,4,2,4,1,1,3,0,0,0,"fsck: clean",PASS
+17,1318,4,3,11,1,1,3,0,0,0,"fsck: clean",PASS
+18,1319,4,4,6,1,1,3,0,0,0,"fsck: clean",PASS
+19,1320,4,5,1,1,1,3,0,0,0,"fsck: clean",PASS

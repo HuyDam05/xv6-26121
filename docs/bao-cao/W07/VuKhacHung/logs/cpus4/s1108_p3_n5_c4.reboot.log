@@ -1,0 +1,45 @@
+
+xv6 kernel is booting
+
+hart 1 starting
+hart 3 starting
+hart 2 starting
+recovering tail 0 dst 46
+recovering tail 1 dst 1258
+recovering tail 2 dst 35
+init: starting sh
+$ ls
+.              1 1 1024
+..             1 1 1024
+lost+found     1 2 32
+README         2 3 2441
+cat            2 4 37016
+echo           2 5 35864
+forktest       2 6 17688
+grep           2 7 40456
+init           2 8 36320
+kill           2 9 35808
+ln             2 10 35592
+ls             2 11 39152
+mkdir          2 12 35848
+rm             2 13 35832
+sh             2 14 58872
+stressfs       2 15 36712
+usertests      2 16 202728
+grind          2 17 52272
+wc             2 18 38000
+zombie         2 19 35200
+psinfo         2 20 35080
+logstress      2 21 37784
+forphan        2 22 36608
+dorphan        2 23 36048
+sync           2 24 35264
+crashtest      2 25 38408
+fsusagetest    2 26 38104
+ireclaimtest   2 27 46352
+fsleaktest     2 28 39856
+freepagetest   2 29 39264
+recstat        2 30 35888
+console        3 31 0
+ct0            2 32 1024
+$ qemu-system-riscv64: terminating on signal 15 from pid 9301 (timeout)

@@ -12,8 +12,8 @@ NMAX="${NMAX:-3}"
 BOOT_DELAY="${BOOT_DELAY:-3}"
 CRASH_TIMEOUT="${CRASH_TIMEOUT:-45}"
 REBOOT_TIMEOUT="${REBOOT_TIMEOUT:-9}"
-WORK="results/work-v2"
-CSV="results/crash_runs_after_crc.csv"
+WORK="${WORK:-results/work-v2}"
+CSV="${CSV:-results/crash_runs_after_crc.csv}"
 
 for name in RUNS SEED_BASE CPUS NMAX; do
   value="${!name}"
@@ -30,7 +30,7 @@ for tool in qemu-system-riscv64 timeout make; do
   }
 done
 
-mkdir -p "$WORK/logs" results
+mkdir -p "$WORK/logs" "$(dirname -- "$CSV")"
 make -s kernel/kernel fs.img fsck/fsck
 
 if ! ./fsck/fsck -n fs.img | grep -Fq 'fsck: clean'; then
@@ -90,7 +90,7 @@ for ((i = 0; i < RUNS; i++)); do
 
   recovering="$(grep -c 'recovering tail' "$rebootlog" || true)"
   crc_msgs="$(grep -Ec 'crc mismatch|bad magic|bad header' "$rebootlog" || true)"
-  panic="$(grep -ci 'panic' "$rebootlog" || true)"
+  panic="$(cat "$crashlog" "$rebootlog" | grep -ci 'panic' || true)"
 
   if fsck_output="$(./fsck/fsck -n "$image" 2>&1)"; then
     fsck_exit=0
@@ -98,12 +98,14 @@ for ((i = 0; i < RUNS; i++)); do
     fsck_exit=$?
   fi
 
+  printf '%s\n' "$fsck_output" > "$WORK/logs/${tag}.fsck.log"
+
   last_line="$(printf '%s\n' "$fsck_output" | tail -n 1 | tr -d '\r')"
   last_line="${last_line//\"/\"\"}"
 
   status=FAIL
 
-  if ((crashed == 1 && reboot_ok == 1 && panic == 0 && fsck_exit == 0)) &&
+  if ((crashed == 1 && reboot_ok == 1 && panic == 0 && crc_msgs == 0 && fsck_exit == 0)) &&
      grep -Fq 'fsck: clean' <<< "$fsck_output"; then
     status=PASS
     pass=$((pass + 1))

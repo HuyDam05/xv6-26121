@@ -1,0 +1,43 @@
+===== W07 N23A CRASH STRESS =====
+Student: Vu Khac Hung - 20233428
+Date: 2026-12-06T16:30:29+07:00
+Commit: f9b1c7e191fbe1559b5c096271db91110a8e3b33
+Script: locally modified for W07
+CPUS=4 | RUNS=30 | NMAX=12
+SEED_BASE=1101
+===== ENVIRONMENT =====
+Linux 7.0.0-43-generic
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+0cded735cc474c0c85b0f71bc3160afdff74f149d13287d7c67b0d1b9a70dd1a  scripts/crash_loop.sh
+===== START CRASH STRESS =====
+[1/30] PASS seed=1101 point=1 n=4 crash=1 reboot=1 fsck=0 (fsck: clean)
+[2/30] PASS seed=1102 point=2 n=11 crash=1 reboot=1 fsck=0 (fsck: clean)
+[3/30] PASS seed=1103 point=3 n=6 crash=1 reboot=1 fsck=0 (fsck: clean)
+[4/30] PASS seed=1104 point=4 n=1 crash=1 reboot=1 fsck=0 (fsck: clean)
+[5/30] PASS seed=1105 point=5 n=8 crash=1 reboot=1 fsck=0 (fsck: clean)
+[6/30] PASS seed=1106 point=1 n=3 crash=1 reboot=1 fsck=0 (fsck: clean)
+[7/30] PASS seed=1107 point=2 n=10 crash=1 reboot=1 fsck=0 (fsck: clean)
+[8/30] PASS seed=1108 point=3 n=5 crash=1 reboot=1 fsck=0 (fsck: clean)
+[9/30] PASS seed=1109 point=4 n=12 crash=1 reboot=1 fsck=0 (fsck: clean)
+[10/30] PASS seed=1110 point=5 n=7 crash=1 reboot=1 fsck=0 (fsck: clean)
+[11/30] PASS seed=1111 point=1 n=2 crash=1 reboot=1 fsck=0 (fsck: clean)
+[12/30] PASS seed=1112 point=2 n=9 crash=1 reboot=1 fsck=0 (fsck: clean)
+[13/30] PASS seed=1113 point=3 n=4 crash=1 reboot=1 fsck=0 (fsck: clean)
+[14/30] PASS seed=1114 point=4 n=11 crash=1 reboot=1 fsck=0 (fsck: clean)
+[15/30] PASS seed=1115 point=5 n=6 crash=1 reboot=1 fsck=0 (fsck: clean)
+[16/30] PASS seed=1116 point=1 n=1 crash=1 reboot=1 fsck=0 (fsck: clean)
+[17/30] PASS seed=1117 point=2 n=8 crash=1 reboot=1 fsck=0 (fsck: clean)
+[18/30] PASS seed=1118 point=3 n=3 crash=1 reboot=1 fsck=0 (fsck: clean)
+[19/30] PASS seed=1119 point=4 n=10 crash=1 reboot=1 fsck=0 (fsck: clean)
+[20/30] PASS seed=1120 point=5 n=5 crash=1 reboot=1 fsck=0 (fsck: clean)
+[21/30] PASS seed=1121 point=1 n=12 crash=1 reboot=1 fsck=0 (fsck: clean)
+[22/30] PASS seed=1122 point=2 n=7 crash=1 reboot=1 fsck=0 (fsck: clean)
+[23/30] PASS seed=1123 point=3 n=2 crash=1 reboot=1 fsck=0 (fsck: clean)
+[24/30] PASS seed=1124 point=4 n=9 crash=1 reboot=1 fsck=0 (fsck: clean)
+[25/30] PASS seed=1125 point=5 n=4 crash=1 reboot=1 fsck=0 (fsck: clean)
+[26/30] PASS seed=1126 point=1 n=11 crash=1 reboot=1 fsck=0 (fsck: clean)
+[27/30] PASS seed=1127 point=2 n=6 crash=1 reboot=1 fsck=0 (fsck: clean)
+[28/30] PASS seed=1128 point=3 n=1 crash=1 reboot=1 fsck=0 (fsck: clean)
+[29/30] PASS seed=1129 point=4 n=8 crash=1 reboot=1 fsck=0 (fsck: clean)
+[30/30] PASS seed=1130 point=5 n=3 crash=1 reboot=1 fsck=0 (fsck: clean)
+[crash_loop] xong: 30 lan | crash+clean=30 | fail=0 | CSV: docs/bao-cao/W07/VuKhacHung/crash-w07-cpus4.csv

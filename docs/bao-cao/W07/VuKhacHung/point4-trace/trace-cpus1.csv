@@ -1,0 +1,2 @@
+run,seed,cpus,point,n,crashed,reboot_ok,recovering_lines,crc_msgs,panic,fsck_exit,fsck_last_line,status
+0,1401,1,4,12,1,1,0,0,0,0,"fsck: clean",PASS
