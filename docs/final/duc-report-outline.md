@@ -53,7 +53,7 @@ dde66a06183ae4a6c7c5b71ded6be5c5f00a7798
 - Grind CPUS=1: 601.6 seconds PASS.
 - Grind CPUS=4: 601.2 seconds PASS.
 - Post-grind filesystem checks: clean.
-- Final integrated regression pending final W07 revision.
+- Final integrated regression: 4/4 PASS on 27a3684.
 
 ## 6. Automated repair demonstration
 

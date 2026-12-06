@@ -1,13 +1,13 @@
-COMMIT: dde66a06183ae4a6c7c5b71ded6be5c5f00a7798
+COMMIT: 27a36849ba628f807fd0833983906b31ce225505
 CPUS: 4
 COMMAND: usertests -q
-START: 2026-12-06T18:18:01.040807
+START: 2026-12-06T20:16:13.160945
 
 xv6 kernel is booting
 
 hart 2 starting
-hart 1 starting
 hart 3 starting
+hart 1 starting
 init: starting sh
 $ usertests -q
 usertests starting
@@ -363,5 +363,5 @@ ALL TESTS PASSED
 $ sync
 $ fsck: clean
 
-DURATION: 39.9s
+DURATION: 39.1s
 RESULT: PASS
