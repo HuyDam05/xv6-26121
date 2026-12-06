@@ -34,6 +34,7 @@ Lệnh tái lập: xem vòng lặp `git shortlog -sn --no-merges --since … --u
 | W06 | 2 | 3 | 6 | 0 |
 | W07 | 1 | 4 | 2 | 0 |
 | **Tổng** | **18** | **17** | **26** | **10** |
+
 Sau khi gán lại 10 commit noreply theo tác giả thực tế (bảng bên dưới: 4 của Huy, 6 của Đức):
 Huy 22, Đức 23, Hùng 26.
 
