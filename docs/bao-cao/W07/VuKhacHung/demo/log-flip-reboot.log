@@ -1,0 +1,14 @@
+
+xv6 kernel is booting
+
+log: crc mismatch, dropping log
+init: starting sh
+$ recstat
+=== Recovery statistics ===
+replayed=0
+installed_blocks=0
+bad_magic=0
+bad_crc=1
+reclaimed_inodes=0
+reclaimed_blocks=0
+$ qemu-system-riscv64: terminating on signal 15 from pid 39919 (timeout)
