@@ -1,0 +1,37 @@
+===== CRASH EVIDENCE AUDIT =====
+W04 | crash_runs_w04_p4.csv: 5/5 VERIFIED
+W04 | crash_runs_w04_p5.csv: 5/5 VERIFIED
+W05 | crash-point4-cpus1.csv: 10/10 VERIFIED
+W05 | crash-point5-cpus4.csv: 10/10 VERIFIED
+W06 | crash-cpus1.csv: 50/50 VERIFIED
+W06 | crash-cpus4.csv: 50/50 VERIFIED
+W07 | crash-w07-cpus1.csv: 30/30 VERIFIED
+W07 | crash-w07-cpus4.csv: 30/30 VERIFIED
+W07 | crash-w07-extra-cpus1.csv: 20/20 VERIFIED
+W07 | crash-w07-extra-cpus4.csv: 20/20 VERIFIED
+
+===== SUMMARY BY WEEK =====
+W04: 10 PASS
+W05: 20 PASS
+W06: 100 PASS
+W07: 100 PASS
+
+===== CRASH POINT x CPU =====
+Point         CPUS=1    CPUS=4     Total
+1                 20        20        40
+2                 20        20        40
+3                 20        20        40
+4                 35        20        55
+5                 25        30        55
+
+===== W07 EXTENDED N COVERAGE =====
+CPUS=1: runs=50, N>6=27, NMAX=12
+CPUS=4: runs=50, N>6=24, NMAX=12
+
+===== FINAL RESULT =====
+TOTAL:    230
+PASS:     230
+FAIL:     0
+VERIFIED: 230/230
+TARGET:   ACHIEVED
+CSV: docs/bao-cao/W07/VuKhacHung/crash-total.csv

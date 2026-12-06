@@ -1,0 +1,6 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ crashtest 1 3
+CRASH: point=1

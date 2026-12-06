@@ -1,0 +1,35 @@
+===== POINT 4 BWRITE TRACE =====
+
+===== CPUS=1 =====
+   N    Block
+   1        3
+   2        4
+   3        5
+   4        2
+   5       35
+   6       47
+   7       33
+   8        2
+   9        3
+  10        4
+  11        5
+  12        2
+CRASH: point=4
+Trace writes: 12
+
+===== CPUS=4 =====
+   N    Block
+   1        3
+   2        4
+   3        5
+   4        2
+   5       35
+   6       47
+   7       33
+   8        2
+   9        3
+  10        4
+  11        5
+  12        2
+CRASH: point=4
+Trace writes: 12

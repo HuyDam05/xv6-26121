@@ -1,0 +1,38 @@
+===== W07 POINT 4 ANALYSIS =====
+Total point 4 runs: 20
+
+===== CPUS=1 =====
+   N   Runs   Replay   NoReplay   PASS
+   1      0        0          0      0
+   2      1        0          1      1
+   3      1        0          1      1
+   4      2        0          2      2
+   5      2        2          0      2
+   6      1        1          0      1
+   7      1        1          0      1
+   8      1        1          0      1
+   9      1        0          1      1
+  10      0        0          0      0
+  11      0        0          0      0
+  12      0        0          0      0
+
+===== CPUS=4 =====
+   N   Runs   Replay   NoReplay   PASS
+   1      1        0          1      1
+   2      0        0          0      0
+   3      0        0          0      0
+   4      0        0          0      0
+   5      0        0          0      0
+   6      1        1          0      1
+   7      1        1          0      1
+   8      2        2          0      2
+   9      2        0          2      2
+  10      1        0          1      1
+  11      1        0          1      1
+  12      1        0          1      1
+
+===== FINAL SUMMARY =====
+Total: 20
+PASS: 20
+With recovery: 9
+Without recovery: 11
