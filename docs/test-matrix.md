@@ -53,6 +53,7 @@ Quy ước:
 | Y06 | Repair | dir-dot | Từ chối sửa an toàn | run_tests.sh | Có | PASS | như L00 |
 | Y07 | Repair | -y lần hai | Không sửa thêm (idempotent) | run_tests.sh | Có | PASS | như L00 |
 | Y08 | Repair | 2–3 orphan; 6 ca từ chối giữ SHA-256 | Như N20B | thủ công (Đức) | Không | PASS (W06) | W06/VuTienDuc |
+| Y09 | Repair | Demo repair tự động: chèn lỗi bitmap, nlink, 2 orphan → fsck -n → fsck -y → boot đọc lại file; dup-block bị từ chối; SHA-256 ảnh gốc giữ nguyên | SUMMARY: DEMO REPAIR PASS | demo_repair.sh (CPUS=1) | Có | PASS | log make test |
 | M01 | mkfs | Ảnh mới có /lost+found | fsck clean | gián tiếp qua F01, Y04 | Có | PASS | như L00 |
 | T01 | Stress | crash_loop 10 lượt | Có seed/điểm trong CSV | crash_loop.sh | Không | PASS | W04/huy |
 | T02 | Stress | 200+ lượt crash | Tất cả fsck clean | crash_loop.sh | Không | PASS (230/230 tích lũy W04–W07; W07: NMAX=12) | W07/VuKhacHung/crash-total-summary.txt |
@@ -67,8 +68,8 @@ Quy ước:
 | B02 | Đo đạc | fsck -n theo kích thước ảnh | Mean/min/max/std | benchmark_fsck.py | Không | PASS (W06) | W06/huy/N19C-*.csv |
 | B03 | Đo đạc | fsck -n theo số file và trên ảnh hỏng | Mean/min/max/std | benchmark_fsck_w07.py | Không | PASS (W07) | W07/huy/N25-fsck-bench-*.csv |
 
-**Tổng `make test` (W07):** 29 ca độc lập (U01 + 19 ca fsck/repair + L00–L05 + R01 + R04 + F14),
-38 lượt chạy (1 + 19 + 6×2 + 2 + 2 + 2).
+**Tổng `make test` (final):** 30 ca độc lập (U01 + 19 ca fsck/repair + L00–L05 + R01 + R04 + F14 + Y09),
+39 lượt chạy (1 + 19 + 6×2 + 2 + 2 + 2 + 1).
 ## W04 – Kết quả kiểm thử N10 (Đàm Quang Huy)
 
 ### Automated filesystem tests

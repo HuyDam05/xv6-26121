@@ -240,3 +240,4 @@ test: fsck/fsck fsck/corrupt fs.img kernel/kernel
 	EVIDENCE_DIR=$(EVIDENCE_DIR) python3 scripts/w06_qemu_test.py freepages 4
 	EVIDENCE_DIR=$(EVIDENCE_DIR) python3 scripts/w06_qemu_test.py ireclaim 1
 	EVIDENCE_DIR=$(EVIDENCE_DIR) python3 scripts/w06_qemu_test.py ireclaim 4
+	CPUS=1 bash scripts/demo_repair.sh
