@@ -1,5 +1,7 @@
 # Final Demo - Vũ Tiến Đức
 
+> **Bản cũ W07.** Xem [phần demo của Đức](demo.md#phần-demo-của-đức). Cập nhật nội dung mới trong tài liệu chung.
+
 Duration: 5 minutes.
 
 ## Preparation
