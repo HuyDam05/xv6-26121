@@ -54,7 +54,7 @@ make qemu                        # boot xv6; thoát: Ctrl-A rồi X
 
 | Lệnh | Nội dung | Kết quả mong đợi | Thời gian* |
 |---|---|---|---|
-| `make test` | crc32 host test; 19 ca fsck/repair; log recovery L00–L05 ở CPUS=1 và 4; fsleak, free page, ireclaim ở CPUS=1 và 4 | Mỗi ca in `PASS`, exit 0 | ~3 phút |
+| `make test` | crc32 host test; 19 ca fsck/repair; log recovery L00–L05 ở CPUS=1 và 4; fsleak, free page, ireclaim ở CPUS=1 và 4; demo repair Y09 | Mỗi ca in `PASS`, exit 0 | ~3 phút |
 | `./test-xv6.py usertests` | usertests gốc của xv6 | `ALL TESTS PASSED` | vài phút |
 | `./test-xv6.py crash` | Crash test của test-xv6.py (kill lúc ghi, boot lại, ireclaim) | `OK` | < 1 phút |
 | `bash scripts/crash_loop.sh 10` | 10 lượt crash → reboot → fsck | `fail=0` | ~2 phút |
@@ -93,7 +93,7 @@ cp fs.img /tmp/bad.img
 
 - Crash stress: 230/230 PASS, 0 panic, fsck -n clean sau mỗi lần reboot.
 - Tính nguyên tử dữ liệu sau recovery: 20/20 PASS (6 toàn bộ cũ, 14 toàn bộ mới, 0 trộn).
-- `make test`: 29 ca độc lập / 38 lượt PASS.
+- `make test`: 30 ca độc lập / 39 lượt PASS.
 - Overhead CRC32 khoảng 5,4% (CPUS=1 và 4, trên QEMU).
 - usertests PASS; grind 600 s PASS ở CPUS=1 và 4.
 
