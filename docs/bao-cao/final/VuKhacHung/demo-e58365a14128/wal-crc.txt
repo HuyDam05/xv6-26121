@@ -1,0 +1,49 @@
+SHA=e58365a141284552ade9231cf622de1d84837315
+2026-12-20T22:40:33+07:00
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+CPUS=1 RAM=128MiB
+fsck -n fs.img -> fsck: clean
+xv6 kernel is booting
+
+init: starting sh
+$ crashtest 2 1
+CRASH: point=2
+logstart=2 n=3 dst=[35, 47, 33]
+
+--- WAL | SHA=e58365a141284552ade9231cf622de1d84837315 ---
+xv6 kernel is booting
+
+recovering tail 0 dst 35
+recovering tail 1 dst 47
+recovering tail 2 dst 33
+init: starting sh
+$ recstat
+=== Recovery statistics ===
+replayed=1
+installed_blocks=3
+bad_magic=0
+bad_crc=0
+reclaimed_inodes=0
+reclaimed_blocks=0
+$ QEMU: Terminated
+fsck -n wal.img -> fsck: clean
+WAL PASS
+
+--- CRC | SHA=e58365a141284552ade9231cf622de1d84837315 ---
+corrupt: log-flip byte 10 of log block 3 (n=3)
+xv6 kernel is booting
+
+log: crc mismatch, dropping log
+init: starting sh
+$ recstat
+=== Recovery statistics ===
+replayed=0
+installed_blocks=0
+bad_magic=0
+bad_crc=1
+reclaimed_inodes=0
+reclaimed_blocks=0
+$ QEMU: Terminated
+fsck -n crc.img -> fsck: clean
+CRC PASS
+SUMMARY: WAL + CRC PASS
