@@ -63,6 +63,6 @@ mục 1 là căn cứ chính.
 
 | Thành viên | Tỷ lệ | Xác nhận |
 |---|---:|---|
-| Đàm Quang Huy | [ĐIỀN]% | ☐ |
-| Vũ Tiến Đức | [ĐIỀN]% | ☐ |
-| Vũ Khắc Hùng | [ĐIỀN]% | ☐ |
+| Đàm Quang Huy | 40 % | ☐ |
+| Vũ Tiến Đức | 30% | ☐ |
+| Vũ Khắc Hùng | 30% | ☐ |
