@@ -1,0 +1,13 @@
+Student: Vu Khac Hung
+Student ID: 20233428
+Project: 26121
+Revision: 81a749b93e3d54ae8589c77487a8ec252172e256
+Source: origin/main
+Date: 2026-12-20T23:09:01+07:00
+CPUS=4
+NMAX=12
+RUNS=20
+SEED_BASE=101
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Linux 7.0.0-44-generic
