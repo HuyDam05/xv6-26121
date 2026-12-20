@@ -1,5 +1,7 @@
 # Final Report Outline - Vũ Tiến Đức
 
+> **Bản cũ W07.** Xem [mục 3 trong đề cương chung](report-outline.md#3-fsck-repair-ireclaim-và-recstat-đức). Cập nhật nội dung mới trong tài liệu chung.
+
 Student ID: 20233340
 
 ## 1. Filesystem consistency checking
